@@ -1,6 +1,21 @@
 import os
 from config import MAX_CHARS
 
+schema_get_file_content = {
+	"name": "get_file_content",
+	"description": "Retrieves the content of a specified file, within a set character limit. Use this when you're asked to read, view or check the content of a file.",
+	"parameters": {
+		"type": "object",
+		"properties": {
+			"file_path": {
+				"type": "string",
+				"description": "Path to the file which content is read from, relative to the working directory",
+			},
+		},
+		"required": ["file_path"],
+	},
+}
+
 def get_file_content(working_directory, file_path):
 	try:
 		working_dir_abs = os.path.abspath(working_directory)

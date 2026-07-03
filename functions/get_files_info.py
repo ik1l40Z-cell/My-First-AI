@@ -1,5 +1,19 @@
 import os
 
+schema_get_files_info = {
+	"name": "get_files_info",
+	"description": "Lists files in a specified directory relative to the working directory, showcasing file size and directory status. Use this to show what files or directories are present in a parent directory.",
+	"parameters": {
+		"type": "object",
+		"properties": {
+			"directory": {
+				"type": "string",
+				"description": "Directory path to list files from, relative to the working directory (default is '.' if no directory is specified)",
+			},
+		},
+	},
+}
+
 def get_files_info(working_directory, directory="."):
 	try:
 		working_dir_abs = os.path.abspath(working_directory)

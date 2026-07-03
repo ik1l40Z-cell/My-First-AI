@@ -1,5 +1,24 @@
 import os
 
+schema_write_file = {
+	"name": "write_file",
+	"description": "Writes provided content on a specified file, signals success with a message showcasing the file name and the number of characters writen onto it. Use this when asked to write, edit or make a file.",
+	"parameters": {
+		"type": "object",
+		"properties": {
+			"file_path": {
+				"type": "string",
+				"description": "Path to the File meant to be modified with the provided content, the path is relative to the working directory",
+			},
+			"content": {
+				"type": "string",
+				"description": "The string of provided content meant to replace the targeted file's previous state",
+			},
+		},
+		"required": ["file_path", "content"],
+	},
+}
+
 def write_file(working_directory: str, file_path: str, content: str) -> str:
 	try:
 		working_dir_abs = os.path.abspath(working_directory)
