@@ -6,6 +6,7 @@ from openai import OpenAI
 from config import MAX_TOKEN
 from prompts import system_prompt
 from call_function import available_functions
+from call_function import call_function
 
 
 def main():
@@ -51,8 +52,11 @@ def main():
         return
 
     for tool_call in result.tool_calls:
-        funct_args = json.loads(tool_call.function.arguments or "{}")
-        print(f"Calling function: {tool_call.function.name}({funct_args})")
+        tool_result = call_function(tool_call, args.verbose)
+        if tool_result["content"] == "":
+            raise Exception("this tool returned empty handed")
+        if args.verbose:
+            print(f"-> {tool_result['content']}")
 
 
 if __name__ == "__main__":
