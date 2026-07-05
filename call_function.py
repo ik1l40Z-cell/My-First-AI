@@ -30,7 +30,8 @@ def call_function(tool_call, verbose: bool = False) -> dict:
 
 	if verbose:
 		print(f" - Calling function: {funct_name}({funct_args})")
-	print(f" - Calling function: {funct_name}")
+	else:
+		print(f" - Calling function: {funct_name}")
 
 	funct_dict: dict[str, Callable[..., str]] = {
 		"get_files_info": get_files_info,
